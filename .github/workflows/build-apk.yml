@@ -30,36 +30,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: IVI-Phone-Companion-APK
-          path: phone-companion/build/outputs/apk/debug/*.apkname: Build IVI Phone Companion APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main, master ]
-
-jobs:
-  build-phone-apk:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Setup Gradle 8.7
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-
-      - name: Build Phone Companion APK
-        run: gradle :phone-companion:assembleDebug --no-daemon
-
-      - name: Upload Phone Companion APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: IVI-Phone-Companion-APK
           path: phone-companion/build/outputs/apk/debug/*.apk
